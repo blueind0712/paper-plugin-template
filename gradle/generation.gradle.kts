@@ -49,12 +49,12 @@ tasks.register("createFeature") {
 
 tasks.register("createNms") {
     group = "template"
-    description = "버전별 NMS 모듈을 생성합니다. 예) createNms -PmcVersion=26.4"
+    description = "버전별 NMS 모듈을 생성합니다. 예) createNms -PmcVersion=26.4.1"
     val rootDir = projectRootDir
     val mcVersion = mcVersionProperty
     doLast {
         val mc = mcVersion.orNull.orEmpty()
-        require(mc.matches(Regex("""\d+(\.\d+)+"""))) { "마인크래프트 버전을 숫자와 점으로 입력하세요. 예) -PmcVersion=26.4" }
+        require(mc.matches(Regex("""\d+(\.\d+)+"""))) { "마인크래프트 버전을 숫자와 점으로 입력하세요. 예) -PmcVersion=26.4.1" }
         val suffix = mc.replace('.', '_')
         val type = "NmsV$suffix"
         val pkg = "dev.blueind.nms.v$suffix"

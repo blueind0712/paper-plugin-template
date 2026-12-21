@@ -53,7 +53,7 @@
 
 ### Paper 또는 NMS 업데이트
 
-현재 `26.4.build.+`는 **26.4 계열의 빌드 선택 범위**다. 실행 시 지원하는 서버 버전은 정확히 `26.4`다. 빌드 번호가 바뀌어도 `26.4.1`이 자동으로 지원되지는 않는다.
+현재 `26.4.1.build.+`는 **26.4.1 계열의 빌드 선택 범위**다. 실행 시 지원하는 서버 버전은 정확히 `26.4.1`다. 빌드 번호가 바뀌어도 `26.4.2`가 자동으로 지원되지는 않는다.
 
 | 요청                    | 적용 방법                                                                                                                                         |
 |-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -66,9 +66,9 @@
 
 1. 대상 버전의 Paper API와 개발 번들 제공 여부, 요구 JDK와 매핑 방식을 확인한다. 현재 생성기와 빌드 규칙은 `<버전>.build.+` 형식을 전제로 한다.
 2. 루트에서 `.\gradlew.bat createNms "-PmcVersion=<승인된 버전>"`을 실행한다. **다음 Gradle 동기화 전에** 출력된 키를 카탈로그의 `[versions]`에 추가한다.
-3. 버전별 구현을 확인하고 `NmsRegistry.register`에 지연 생성 팩토리를 추가한다. 경로, 키, 패키지, 등록 문자열의 대응 예시는 `nms/v26.4` → `paper-v26-4` →
-   `v26_4` → `"26.4"`다.
-4. [기존 버전 테스트](nms/v26.4/src/test/kotlin/dev/blueind/nms/v26_4/NmsV26_4Test.kt)를 참고해 새 구현이 개발 번들에서 올바른 버전을 읽는지
+3. 버전별 구현을 확인하고 `NmsRegistry.register`에 지연 생성 팩토리를 추가한다. 경로, 키, 패키지, 등록 문자열의 대응 예시는 `nms/v26.4.1` → `paper-v26-4-1` →
+   `v26_4_1` → `"26.4.1"`다.
+4. [기존 버전 테스트](nms/v26.4.1/src/test/kotlin/dev/blueind/nms/v26_4_1/NmsV26_4_1Test.kt)를 참고해 새 구현이 개발 번들에서 올바른 버전을 읽는지
    검증한다. [등록 목록 테스트](nms/src/test/kotlin/dev/blueind/nms/NmsManagerTest.kt)도 통과해야 한다.
 5. `.\gradlew.bat :plugin:tasks --all`에서 추가한 버전의 실행 작업을 확인한다. 버전 모듈을 삭제하면 해당 실행 작업도 목록에서 사라져야 한다.
 
@@ -79,7 +79,7 @@
 
 | 플러그인                                         | 유지할 동작과 검증                                                                                                                                                                                                                           |
 |--------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `xyz.jpenilla.run-paper`                         | `:plugin:runServer`는 공통 API 기준 버전, `:plugin:runServer26_4`는 `nms/v26.4`에 대응한다. 두 작업 모두 `:plugin:shadowJar` 결과물을 사용한다. 버전별 실행 경로는 `plugin/run/<버전>/`이다. 같은 경로를 쓰는 작업은 동시에 실행하지 않는다. |
+| `xyz.jpenilla.run-paper`                         | `:plugin:runServer`는 공통 API 기준 버전, `:plugin:runServer26_4_1`은 `nms/v26.4.1`에 대응한다. 두 작업 모두 `:plugin:shadowJar` 결과물을 사용한다. 버전별 실행 경로는 `plugin/run/<버전>/`이다. 같은 경로를 쓰는 작업은 동시에 실행하지 않는다. |
 | `xyz.jpenilla.resource-factory-paper-convention` | `:plugin:mainResourceFactory`가 생성한 YAML의 이름·버전·작성자·메인 클래스·API 버전·로더를 확인한다. 생성물 대신 생성 규칙을 수정한다.                                                                                                       |
 | `xyz.jpenilla.gremlin-gradle`                    | `:plugin:writeDependencies`가 `dependencies.txt`에 다운로드 대상과 SHA-256을 기록한다. Gremlin의 Java 로더 `DefaultsPaperPluginLoader`가 Kotlin 진입점보다 먼저 실행되어야 한다.                                                             |
 
@@ -117,7 +117,7 @@ Windows에서는 `configureServers`가 서버 JVM의 표준 입출력과 오류 
   통과했다.
 - [ ] `build/libs/<pluginName>-<pluginVersion>.jar`에 진입점, API, 등록한 구현체, Gremlin 로더, `dependencies.txt`와
   `paper-plugin.yml`이 들어 있다. Paper API, 서버 클래스와 Kotlin 표준 라이브러리 클래스는 포함하지 않는다.
-- [ ] 실행 작업을 바꿨다면 `.\gradlew.bat :plugin:runServer :plugin:runServer26_4 --dry-run`으로 작업 연결을 확인한다. 버전별 작업명은 현재 지원 목록에
+- [ ] 실행 작업을 바꿨다면 `.\gradlew.bat :plugin:runServer :plugin:runServer26_4_1 --dry-run`으로 작업 연결을 확인한다. 버전별 작업명은 현재 지원 목록에
   맞춘다. 이 검사는 실제 서버 기동과 구분한다.
 - [ ] 서버 동작을 변경했다면 지원 버전별 활성화·종료를 확인한다. 실제 서버에서 확인하지 못한 항목은 빌드·단위 테스트 결과와 구분해 보고한다.
 - [ ] 게임에 표시하는 텍스트를 추가하거나 변경했다면 공용 API부터 최종 출력까지 `Component`를 유지했는지 확인한다.

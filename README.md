@@ -1,6 +1,6 @@
 # Template · Paper 플러그인 템플릿
 
-**Paper 26.4**용 Kotlin 멀티 모듈 프로젝트입니다. 기능별 코드는 `features/`에, 마인크래프트 버전에 따라 달라지는 NMS 코드는 `nms/`에 둡니다. 기본 상태에는 서버 버전을 확인하는
+**Paper 26.4.1**용 Kotlin 멀티 모듈 프로젝트입니다. 기능별 코드는 `features/`에, 마인크래프트 버전에 따라 달라지는 NMS 코드는 `nms/`에 둡니다. 기본 상태에는 서버 버전을 확인하는
 NMS 구현만 있으며, 개별 기능을 추가하기 전에도 서버를 실행할 수 있습니다.
 
 [빠른 시작](#빠른-시작) · [프로젝트 설정](#프로젝트-설정) · [모듈 구조](#모듈-구조) · [기능 추가](#기능-추가) · [NMS 버전 추가](#nms-버전-추가) · [라이브러리 관리](#라이브러리-관리) · [검증과 문제 해결](#검증과-문제-해결)
@@ -9,6 +9,14 @@ NMS 구현만 있으며, 개별 기능을 추가하기 전에도 서버를 실�
 
 **JDK 25**를 설치하고 IntelliJ IDEA의 Gradle JVM도 25로 설정하세요. 아래 명령은 프로젝트 루트에서 Windows PowerShell로 실행합니다. Gradle은 저장소에 포함된
 Wrapper를 사용합니다.
+
+### 시작 전 최신 버전 확인
+
+템플릿을 처음 내려받아 새 프로젝트를 시작할 때는 **개발을 시작하기 전에 모든 도구와 라이브러리 버전을 확인해 최신 버전으로 먼저 세팅하세요.**
+
+- [Wrapper 설정](gradle/wrapper/gradle-wrapper.properties): Gradle을 최신 안정 버전으로 갱신
+- [버전 카탈로그](gradle/libs.versions.toml): Java(Paper 요구 버전), Kotlin, Paper API 및 개발 번들, Shadow, Paperweight, run-task, Resource Factory, Gremlin, JUnit을 최신 버전으로 갱신
+- Paper 버전이 변경되었다면 `nms/v<버전>/` 모듈과 [NmsRegistry.kt](nms/src/main/kotlin/dev/blueind/nms/NmsRegistry.kt)도 대상 버전에 맞게 교체한 뒤 `.\gradlew.bat clean buildPlugin` 통과를 확인하고 시작하세요.
 
 ### 빌드와 배포
 
@@ -32,20 +40,20 @@ Wrapper를 사용합니다.
 없습니다.
 
 1. 첫 실행이 EULA 안내와 함께 종료되면 [Minecraft 이용 약관](https://www.minecraft.net/ko-kr/eula)을 확인하세요. 동의하는 경우에만
-   `plugin/run/26.4/eula.txt`에 `eula=true`를 설정하고 같은 명령을 다시 실행하세요.
+   `plugin/run/26.4.1/eula.txt`에 `eula=true`를 설정하고 같은 명령을 다시 실행하세요.
 2. 콘솔에서 아래 메시지와 서버 시작 완료 표시인 `Done`을 확인하세요. `plugins`와 `version Template` 명령으로 등록 상태와 버전도 확인할 수 있습니다.
 3. 테스트를 마치면 서버 콘솔에서 `stop`을 입력하세요.
 
 ```text
-[Template] 마인크래프트 26.4 서버에서 플러그인을 활성화했습니다.
+[Template] 마인크래프트 26.4.1 서버에서 플러그인을 활성화했습니다.
 ```
 
-| 실행 작업               | 대상                        |
-|-------------------------|-----------------------------|
-| `:plugin:runServer`     | 공통 Paper API의 기준 버전  |
-| `:plugin:runServer26_4` | `nms/v26.4`에 대응하는 서버 |
+| 실행 작업                 | 대상                          |
+|---------------------------|-------------------------------|
+| `:plugin:runServer`       | 공통 Paper API의 기준 버전    |
+| `:plugin:runServer26_4_1` | `nms/v26.4.1`에 대응하는 서버 |
 
-현재 두 작업은 같은 `plugin/run/26.4/` 폴더를 사용하므로 **하나만 실행하세요.**
+현재 두 작업은 같은 `plugin/run/26.4.1/` 폴더를 사용하므로 **하나만 실행하세요.**
 
 ## 프로젝트 설정
 
@@ -75,10 +83,10 @@ Gradle 버전은 [Wrapper 설정](gradle/wrapper/gradle-wrapper.properties)에�
 | 구분           | 현재 설정                                                                          |
 |----------------|------------------------------------------------------------------------------------|
 | 빌드 및 테스트 | Gradle 9.9.4 · Java 25 · Kotlin 2.5.0 · JUnit 6.1.3                                |
-| Paper 개발     | Paper API 및 개발 번들 `26.4.build.+` · paperweight 2.0.0-beta.24 · run-task 3.2.0 |
-| 패키징 및 로딩 | Shadow 9.6.1 · Resource Factory 1.5.0 · Gremlin 0.0.9                              |
+| Paper 개발     | Paper API 및 개발 번들 `26.4.1.build.+` · paperweight 2.0.0-beta.24 · run-task 3.2.0 |
+| 패키징 및 로딩 | Shadow 9.6.1 · Resource Factory 1.5.0 · Gremlin 0.0.9                                |
 
-`26.4.build.+`는 26.4 계열에서 빌드를 선택하며 알파 빌드도 포함할 수 있습니다. **서버 버전은 정확히 `26.4`만 지원합니다.** `26.4.1`처럼 버전 문자열이 달라지면 별도 NMS 구현을
+`26.4.1.build.+`는 26.4.1 계열에서 빌드를 선택하며 알파 빌드도 포함할 수 있습니다. **서버 버전은 정확히 `26.4.1`만 지원합니다.** `26.4.2`처럼 버전 문자열이 달라지면 별도 NMS 구현을
 등록해야 합니다.
 
 ## 모듈 구조
@@ -91,7 +99,7 @@ Gradle 버전은 [Wrapper 설정](gradle/wrapper/gradle-wrapper.properties)에�
 | `:features:<이름>` | 직접 추가하는 기능                                                                                       | `:core`, `:features:api`, 필요한 공개 API |
 | `:nms:api`         | 버전에 독립적인 [Nms 인터페이스](nms/api/src/main/kotlin/dev/blueind/nms/api/Nms.kt)                     | 없음                                      |
 | `:nms`             | 서버 버전에 맞는 구현체 선택과 종료                                                                      | `:nms:api`, 각 버전 모듈                  |
-| `:nms:v26.4`       | [서버 버전 조회 구현](nms/v26.4/src/main/kotlin/dev/blueind/nms/v26_4/NmsV26_4.kt)                       | `:core`, `:nms:api`                       |
+| `:nms:v26.4.1`     | [서버 버전 조회 구현](nms/v26.4.1/src/main/kotlin/dev/blueind/nms/v26_4_1/NmsV26_4_1.kt)                 | `:core`, `:nms:api`                       |
 | `:plugin`          | 플러그인 진입점과 배포 JAR 생성                                                                          | `:features`, `:nms`                       |
 
 [settings.gradle.kts](settings.gradle.kts)가 하위 모듈을
@@ -169,15 +177,15 @@ player.sendMessage(Component.text("저장했습니다."))
 ```
 
 1. **다음 Gradle 동기화 전에** 생성기가 출력한 키와 값을 [버전 카탈로그](gradle/libs.versions.toml)의 `[versions]`에 추가하세요.
-2. 생성된 `nms/v<버전>/`에서 대상 버전에 맞게 구현하고 [기존 테스트](nms/v26.4/src/test/kotlin/dev/blueind/nms/v26_4/NmsV26_4Test.kt)를 참고해 서버
+2. 생성된 `nms/v<버전>/`에서 대상 버전에 맞게 구현하고 [기존 테스트](nms/v26.4.1/src/test/kotlin/dev/blueind/nms/v26_4_1/NmsV26_4_1Test.kt)를 참고해 서버
    버전 조회를 검증하세요.
 3. [NmsRegistry.kt](nms/src/main/kotlin/dev/blueind/nms/NmsRegistry.kt)에 생성기가 출력한 등록문을 추가하세요. 기존 버전과 공통 API 기준을 유지하려면
    `paper-api`의 `version.ref`는 그대로 둡니다.
 4. `buildPlugin`을 실행하고 새 버전의 서버 작업으로 활성화와 종료를 확인하세요.
 
-| 현재 모듈   | 카탈로그 키   | 등록 문자열 | 서버 실행 작업          |
-|-------------|---------------|-------------|-------------------------|
-| `nms/v26.4` | `paper-v26-4` | `"26.4"`    | `:plugin:runServer26_4` |
+| 현재 모듈     | 카탈로그 키     | 등록 문자열 | 서버 실행 작업            |
+|---------------|-----------------|-------------|---------------------------|
+| `nms/v26.4.1` | `paper-v26-4-1` | `"26.4.1"`  | `:plugin:runServer26_4_1` |
 
 ## 라이브러리 관리
 
@@ -207,8 +215,8 @@ Gremlin으로 내려받는 라이브러리를 개별 기능에서 사용하려�
 | 증상                               | 먼저 확인할 사항                                                                                            |
 |------------------------------------|-------------------------------------------------------------------------------------------------------------|
 | 새 기능이 빌드되지만 실행되지 않음 | `.\gradlew.bat projects`로 모듈을 확인하고 `FeatureRegistry.register`의 등록문과 필수 기능 ID를 대조하세요. |
-| 새 NMS 모듈로 동기화 실패          | 폴더명과 카탈로그 키의 대응 관계(`v26.4` → `paper-v26-4`)와 개발 번들 버전을 확인하세요.                    |
-| 서버에서 플러그인 활성화 실패      | `plugin/run/26.4/logs/latest.log`에서 지원 버전, Gremlin 다운로드 오류, 기능 초기화 오류를 확인하세요.      |
+| 새 NMS 모듈로 동기화 실패          | 폴더명과 카탈로그 키의 대응 관계(`v26.4.1` → `paper-v26-4-1`)와 개발 번들 버전을 확인하세요.                |
+| 서버에서 플러그인 활성화 실패      | `plugin/run/26.4.1/logs/latest.log`에서 지원 버전, Gremlin 다운로드 오류, 기능 초기화 오류를 확인하세요.    |
 
 ### 자주 쓰는 명령
 

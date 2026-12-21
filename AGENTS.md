@@ -7,7 +7,8 @@
 
 ## 1. 프로젝트 개요 및 기본 전제
 
-- **대상 환경**: Paper `26.4`, JDK `25`, Kotlin `2.5.0`, Gradle `9.9.4`, JUnit `6.1.3`
+- **템플릿 시작 시 최신 버전 세팅**: 이 템플릿을 내려받아 새 프로젝트를 시작할 때는 개발에 들어가기 전에 [gradle-wrapper.properties](gradle/wrapper/gradle-wrapper.properties)와 [gradle/libs.versions.toml](gradle/libs.versions.toml)의 Gradle, Java(Paper 요구 버전), Kotlin, Paper API·개발 번들, 빌드 플러그인·테스트 라이브러리 전체를 최신 버전으로 확인·갱신합니다. Paper 버전이 바뀌었다면 `nms/v<버전>/` 모듈과 [NmsRegistry.kt](nms/src/main/kotlin/dev/blueind/nms/NmsRegistry.kt)도 함께 교체하고 `.\gradlew.bat clean buildPlugin` 통과를 확인한 뒤 개발을 시작합니다.
+- **대상 환경**: Paper `26.4.1`, JDK `25`, Kotlin `2.5.0`, Gradle `9.9.4`, JUnit `6.1.3`
 - **명령 실행**: Windows PowerShell 기준 `.\gradlew.bat` 사용 (Linux/macOS는 `./gradlew`).
 - **설정 일원화**:
     - 프로젝트·플러그인 메타데이터: [gradle.properties](gradle.properties) (`pluginName`, `pluginGroup`, `pluginMain`,
@@ -117,8 +118,8 @@
    .\gradlew.bat createNms "-PmcVersion=<버전>"
    ```
 2. **다음 Gradle 동기화 전에** [gradle/libs.versions.toml](gradle/libs.versions.toml)의 `[versions]`에
-   `paper-v<버전-하이픈> = "<버전>.build.+"` 항목을 추가합니다(예: `paper-v26-4 = "26.4.build.+"`).
-3. 생성된 `nms/v<버전>/` 구현을 작성하고 [NmsV26_4Test.kt](nms/v26.4/src/test/kotlin/dev/blueind/nms/v26_4/NmsV26_4Test.kt)를 참고해 버전
+   `paper-v<버전-하이픈> = "<버전>.build.+"` 항목을 추가합니다(예: `paper-v26-4-1 = "26.4.1.build.+"`).
+3. 생성된 `nms/v<버전>/` 구현을 작성하고 [NmsV26_4_1Test.kt](nms/v26.4.1/src/test/kotlin/dev/blueind/nms/v26_4_1/NmsV26_4_1Test.kt)를 참고해 버전
    조회 테스트를 추가합니다.
 4. [NmsRegistry.kt](nms/src/main/kotlin/dev/blueind/nms/NmsRegistry.kt)에 지연 생성 팩토리(`manager.register("<버전>") { ... }`)를
    등록합니다.
@@ -135,6 +136,6 @@
 - `buildPlugin`은 전체 모듈 단위 테스트와 `verifyModuleStructure`, `verifyModuleDependencies`, `verifyNmsVersions`,
   `verifyPluginJar`를 모두 통과한 배포 JAR을 `build/libs/<pluginName>-<pluginVersion>.jar`에 생성합니다.
 - 검증에 실패하면 검사를 비활성화하거나 우회하지 말고 원인을 수정합니다.
-- 로컬 테스트 서버 실행이 필요하면 `.\gradlew.bat :plugin:runServer` 또는 `.\gradlew.bat :plugin:runServer26_4`를 사용합니다. 같은
+- 로컬 테스트 서버 실행이 필요하면 `.\gradlew.bat :plugin:runServer` 또는 `.\gradlew.bat :plugin:runServer26_4_1`를 사용합니다. 같은
   `plugin/run/<버전>/` 경로를 쓰는 작업은 동시에 실행하지 않습니다.
 - 작업 결과를 보고할 때는 **빌드·단위 테스트로 확인한 항목**과 **실제 서버에서 확인한 항목(또는 미확인 항목)**을 명확히 구분합니다.
